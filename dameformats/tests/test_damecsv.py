@@ -32,7 +32,7 @@ collections.Callable = collections.abc.Callable
 
 
 class TestDameCsv(unittest.TestCase):
-    
+
     def test_damecsv_escapechar(self):
         with open('files/customers.csv', 'rt') as f:
             csv_reader = csv.reader(f, escapechar='\\')
@@ -62,7 +62,7 @@ class TestDameCsv(unittest.TestCase):
                           '"vlad"', '"pasquale"', '"lourdes"', '"bruno"',
                           '"thomas"'])
         self.assertTrue(np.array_equal(l1, res))
-        
+
 
     def test_damecsv_csv2list(self):
         du = DameFormats()
@@ -104,6 +104,19 @@ class TestDameCsv(unittest.TestCase):
         file2 = "files/gender_JMLA.dta"
         df.dta2csv(file2)
         self.assertTrue(df.is_csv(file2+".csv"))
-        
+
+    def test_dict2csv(self):
+        df = DameFormats()
+        # Single dictionary
+        car = {"Brand": "Tesla", "Model": "Model 3", "Year": 2022}
+        # CSV file name
+        csv_filename = "files/single_car.csv"
+        # Writing single dictionary to CSV
+        with open(csv_filename, mode='w', newline='') as file:
+            writer = csv.writer(file)
+            writer.writerow(car.keys())  # Write header
+            writer.writerow(car.values())  # Write values
+        self.assertTrue(df.is_csv(csv_filename))
+
 if __name__ == '__main__':
     unittest.main()
